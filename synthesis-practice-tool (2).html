@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYP 5 Synthesis Writing Practice Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+            color: #666;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #2c3e50;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: #e9ecef;
+            color: #2c3e50;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .activity {
+            display: none;
+        }
+
+        .activity.active {
+            display: block;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3498db;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group textarea, .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group textarea:focus, .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .synthesis-words {
+            background: linear-gradient(135deg, #e8f5e8, #d4edda);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+
+        .synthesis-words h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .word-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .word-tag {
+            background: #28a745;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .word-tag:hover {
+            transform: scale(1.05);
+            background: #218838;
+        }
+
+        .anti-synthesis-examples {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+
+        .anti-synthesis-examples h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .example-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .example-item h5 {
+            color: #dc3545;
+            margin-bottom: 8px;
+        }
+
+        .example-text {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 8px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .example-explanation {
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .checklist {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .checklist h4 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .word-counter {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .tips {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #dc3545;
+        }
+
+        .tips h4 {
+            color: #721c24;
+            margin-bottom: 10px;
+        }
+
+        .tip-item {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MYP 5 Synthesis Writing Practice</h1>
+            <p>Master the art of combining sources to create compelling arguments</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showActivity(1)">Activity 1: Source Analysis</button>
+            <button class="nav-tab" onclick="showActivity(2)">Activity 2: Synthesis Practice</button>
+            <button class="nav-tab" onclick="showActivity(3)">Activity 3: Evaluation</button>
+            <button class="nav-tab" onclick="showActivity(4)">Anti-Synthesis Detective</button>
+        </div>
+
+        <div class="content">
+            <!-- Activity 1: Breaking down reference material -->
+            <div class="activity active" id="activity1">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress1" style="width: 0%"></div>
+                </div>
+                
+                <div class="section">
+                    <h3>Activity 1: Breaking Down Reference Material</h3>
+                    
+                    <div class="form-group">
+                        <label for="refNumber">Reference Number:</label>
+                        <input type="text" id="refNumber" placeholder="Enter reference number (e.g., Ref 1, Source A)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="briefSummary">Brief Summary (Less than 60 words):</label>
+                        <textarea id="briefSummary" rows="3" placeholder="Summarize the main point of your reference material..." oninput="updateWordCount('briefSummary', 'briefCounter', 60)"></textarea>
+                        <div class="word-counter" id="briefCounter">0/60 words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="langLitUnderstanding">Disciplinary Understanding from Language and Literature (150+ words):</label>
+                        <textarea id="langLitUnderstanding" rows="6" placeholder="How does this source contribute to your understanding from a Language and Literature perspective? Consider themes, literary devices, cultural context, etc." oninput="updateWordCount('langLitUnderstanding', 'langLitCounter', 150, 'min')"></textarea>
+                        <div class="word-counter" id="langLitCounter">0/150+ words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mathUnderstanding">Disciplinary Understanding from Mathematics (150+ words):</label>
+                        <textarea id="mathUnderstanding" rows="6" placeholder="How does this source contribute to your understanding from a Mathematics perspective? Consider patterns, data, logical reasoning, etc." oninput="updateWordCount('mathUnderstanding', 'mathCounter', 150, 'min')"></textarea>
+                        <div class="word-counter" id="mathCounter">0/150+ words</div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>Self-Check:</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check1" onchange="updateProgress(1)">
+                            <label for="check1">Is the relationship between sources made clear?</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2: Synthesis Practice -->
+            <div class="activity" id="activity2">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress2" style="width: 0%"></div>
+                </div>
+                
+                <div class="section">
+                    <h3>Activity 2: Point of Synthesis</h3>
+                    <p><strong>Synthesis means:</strong> Taking information from sources and bringing them together to create a whole new argument.</p>
+                    
+                    <div class="synthesis-words">
+                        <h4>Synthesis Signal Words & Phrases</h4>
+                        <div class="word-tags">
+                            <span class="word-tag" onclick="insertWord('agrees')">agrees</span>
+                            <span class="word-tag" onclick="insertWord('disagrees')">disagrees</span>
+                            <span class="word-tag" onclick="insertWord('concurs')">concurs</span>
+                            <span class="word-tag" onclick="insertWord('expands upon')">expands upon</span>
+                            <span class="word-tag" onclick="insertWord('goes further')">goes further</span>
+                            <span class="word-tag" onclick="insertWord('contradicts')">contradicts</span>
+                            <span class="word-tag" onclick="insertWord('confirms')">confirms</span>
+                            <span class="word-tag" onclick="insertWord('clarifies')">clarifies</span>
+                            <span class="word-tag" onclick="insertWord('similarly')">similarly</span>
+                            <span class="word-tag" onclick="insertWord('in contrast')">in contrast</span>
+                            <span class="word-tag" onclick="insertWord('furthermore')">furthermore</span>
+                            <span class="word-tag" onclick="insertWord('however')">however</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="refNumbers">Reference Numbers to Synthesize:</label>
+                        <input type="text" id="refNumbers" placeholder="e.g., Reference 1 and Reference 2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="observePoints">Observe: Identify common or contrasting points (in your own words):</label>
+                        <textarea id="observePoints" rows="4" placeholder="What similarities or differences do you notice between your sources?" oninput="updateWordCount('observePoints', 'observeCounter')"></textarea>
+                        <div class="word-counter" id="observeCounter">0 words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="citeReference">Cite: Make direct reference to the material:</label>
+                        <textarea id="citeReference" rows="3" placeholder="According to Reference 1... / Reference 2 states that..." oninput="updateWordCount('citeReference', 'citeCounter')"></textarea>
+                        <div class="word-counter" id="citeCounter">0 words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="constructSentence">Construct: Interpret the source and explain its significance:</label>
+                        <textarea id="constructSentence" rows="4" placeholder="This suggests that... / The significance of this is..." oninput="updateWordCount('constructSentence', 'constructCounter')"></textarea>
+                        <div class="word-counter" id="constructCounter">0 words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="concludePoint">Conclude: Use transition words (therefore, thus, etc.):</label>
+                        <textarea id="concludePoint" rows="3" placeholder="Therefore... / Thus... / This confirms that..." oninput="updateWordCount('concludePoint', 'concludeCounter')"></textarea>
+                        <div class="word-counter" id="concludeCounter">0 words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="synthesisEssay">Bring it all together: Synthesize your knowledge (400+ words):</label>
+                        <textarea id="synthesisEssay" rows="8" placeholder="Write your full synthesis paragraph combining Language and Literature with Mathematics within the context of orientation in space and time..." oninput="updateWordCount('synthesisEssay', 'synthesisCounter', 400, 'min')"></textarea>
+                        <div class="word-counter" id="synthesisCounter">0/400+ words</div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>Synthesis Checklist:</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2a" onchange="updateProgress(2)">
+                            <label for="check2a">Are synthesis words or phrases used to link two or more different sources?</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2b" onchange="updateProgress(2)">
+                            <label for="check2b">Does the synthesis word or paragraph accurately summarize the relationship between/among sources?</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2c" onchange="updateProgress(2)">
+                            <label for="check2c">Is it making sense yet?</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3: Evaluation -->
+            <div class="activity" id="activity3">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress3" style="width: 0%"></div>
+                </div>
+                
+                <div class="section">
+                    <h3>Activity 3: Evaluate the Interdisciplinary Component</h3>
+                    
+                    <div class="form-group">
+                        <label for="strengths">Strengths of Your Source:</label>
+                        <textarea id="strengths" rows="5" placeholder="Consider: Credibility and Authority, Accuracy and Evidence, Relevance with IDU synthesis, Clarity and Objectivity" oninput="updateWordCount('strengths', 'strengthsCounter')"></textarea>
+                        <div class="word-counter" id="strengthsCounter">0 words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="limitations">Limitations of Your Source:</label>
+                        <textarea id="limitations" rows="5" placeholder="Consider: Bias and Perspective, Currency, Lack of Evidence, Scope and Depth, Effectiveness of disciplinary synthesis" oninput="updateWordCount('limitations', 'limitationsCounter')"></textarea>
+                        <div class="word-counter" id="limitationsCounter">0 words</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appraisal">Overall Appraisal:</label>
+                        <textarea id="appraisal" rows="6" placeholder="Balance strengths and limitations. Determine suitability. Make a judgment about reliability and credibility. Would you recommend this source?" oninput="updateWordCount('appraisal', 'appraisalCounter')"></textarea>
+                        <div class="word-counter" id="appraisalCounter">0 words</div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>Evaluation Checklist:</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3a" onchange="updateProgress(3)">
+                            <label for="check3a">Have I identified specific strengths of the source?</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3b" onchange="updateProgress(3)">
+                            <label for="check3b">Have I honestly assessed the limitations?</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3c" onchange="updateProgress(3)">
+                            <label for="check3c">Have I made a balanced judgment about overall value?</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 4: Anti-Synthesis Detective -->
+            <div class="activity" id="activity4">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress4" style="width: 0%"></div>
+                </div>
+                
+                <div class="section">
+                    <h3>Activity 4: Anti-Synthesis Detective</h3>
+                    <p>Learn to spot <strong>false synthesis</strong> - the common mistakes that look like synthesis but aren't!</p>
+                    
+                    <div class="anti-synthesis-examples">
+                        <h4>⚠️ Common Synthesis Mistakes to Avoid</h4>
+                        
+                        <div class="example-item">
+                            <h5>❌ Mistake #1: Just Stacking Sources</h5>
+                            <div class="example-text">
+                                "Climate change affects polar bears (Source A). Rising sea levels threaten coastal cities (Source B)."
+                            </div>
+                            <div class="example-explanation">
+                                <strong>Problem:</strong> Two sources mentioned but no relationship shown between them.
+                            </div>
+                        </div>
+                        
+                        <div class="example-item">
+                            <h5>❌ Mistake #2: One Source Relating to Itself</h5>
+                            <div class="example-text">
+                                "Smith argues that exercise is beneficial (15). Later, Smith confirms this by stating that physical activity improves health (18)."
+                            </div>
+                            <div class="example-explanation">
+                                <strong>Problem:</strong> Only one source is used - true synthesis requires multiple different sources.
+                            </div>
+                        </div>
+                        
+                        <div class="example-item">
+                            <h5>❌ Mistake #3: Random Synthesis Words</h5>
+                            <div class="example-text">
+                                "Exercise is important for health. Jones agrees, stating that 'running improves cardiovascular fitness' (23)."
+                            </div>
+                            <div class="example-explanation">
+                                <strong>Problem:</strong> "Agrees" is used but there's no actual relationship being shown between sources.
+                            </div>
+                        </div>
+                        
+                        <div class="example-item">
+                            <h5>❌ Mistake #4: False Relationships</h5>
+                            <div class="example-text">
+                                "Exercise improves mood (Source A). However, Source B disagrees, stating that exercise requires dedication."
+                            </div>
+                            <div class="example-explanation">
+                                <strong>Problem:</strong> These sources don't actually disagree - they're discussing different aspects.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4>🔍 Detective Questions to Ask:</h4>
+                        <div class="tip-item">1. Are two or more DIFFERENT sources being used?</div>
+                        <div class="tip-item">2. Is there a clear, logical relationship between the sources?</div>
+                        <div class="tip-item">3. Do the synthesis words accurately describe the relationship?</div>
+                        <div class="tip-item">4. Is my own voice still present, not overwhelmed by quotes?</div>
+                        <div class="tip-item">5. Am I interpreting the sources, not just placing them side by side?</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="practiceAnalysis">Practice: Analyze this paragraph - Is it good synthesis or anti-synthesis?</label>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; font-style: italic;">
+                            "Technology has revolutionized education. According to Brown (2023), 'Digital tools enhance student engagement in unprecedented ways' (45). Meanwhile, Davis (2023) expands upon this idea, arguing that 'Interactive software allows for personalized learning experiences that adapt to individual student needs' (78). These findings suggest that the integration of technology in classrooms not only captures student attention but also provides customized educational pathways, therefore confirming that technological advancement serves as a catalyst for more effective teaching methods."
+                        </div>
+                        <textarea id="practiceAnalysis" rows="5" placeholder="Analyze this paragraph. Is it good synthesis? What makes it effective or what problems do you see?" oninput="updateWordCount('practiceAnalysis', 'practiceCounter')"></textarea>
+                        <div class="word-counter" id="practiceCounter">0 words</div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>Anti-Synthesis Detective Checklist:</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4a" onchange="updateProgress(4)">
+                            <label for="check4a">I can identify when sources are just stacked without relationship</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4b" onchange="updateProgress(4)">
+                            <label for="check4b">I can spot when synthesis words are used incorrectly</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4c" onchange="updateProgress(4)">
+                            <label for="check4c">I can distinguish between real and false relationships between sources</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4d" onchange="updateProgress(4)">
+                            <label for="check4d">I understand what makes effective synthesis</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFocusedTextarea = null;
+
+        function showActivity(activityNumber) {
+            // Hide all activities
+            const activities = document.querySelectorAll('.activity');
+            activities.forEach(activity => activity.classList.remove('active'));
+            
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected activity and tab
+            document.getElementById(`activity${activityNumber}`).classList.add('active');
+            document.getElementsByClassName('nav-tab')[activityNumber - 1].classList.add('active');
+        }
+
+        function updateWordCount(textareaId, counterId, limit = null, type = 'max') {
+            const textarea = document.getElementById(textareaId);
+            const counter = document.getElementById(counterId);
+            const words = textarea.value.trim() === '' ? 0 : textarea.value.trim().split(/\s+/).length;
+            
+            if (limit && type === 'max') {
+                counter.textContent = `${words}/${limit} words`;
+                if (words > limit) {
+                    counter.style.color = '#dc3545';
+                } else {
+                    counter.style.color = '#28a745';
+                }
+            } else if (limit && type === 'min') {
+                counter.textContent = `${words}/${limit}+ words`;
+                if (words < limit) {
+                    counter.style.color = '#ffc107';
+                } else {
+                    counter.style.color = '#28a745';
+                }
+            } else {
+                counter.textContent = `${words} words`;
+                counter.style.color = '#666';
+            }
+        }
+
+        function insertWord(word) {
+            if (currentFocusedTextarea) {
+                const textarea = currentFocusedTextarea;
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const text = textarea.value;
+                
+                textarea.value = text.substring(0, start) + word + ' ' + text.substring(end);
+                textarea.focus();
+                textarea.setSelectionRange(start + word.length + 1, start + word.length + 1);
+                
+                // Trigger word count update
+                const event = new Event('input');
+                textarea.dispatchEvent(event);
+            }
+        }
+
+        function updateProgress(activityNumber) {
+            const checkboxes = document.querySelectorAll(`#activity${activityNumber} input[type="checkbox"]`);
+            const checkedBoxes = document.querySelectorAll(`#activity${activityNumber} input[type="checkbox"]:checked`);
+            const progress = (checkedBoxes.length / checkboxes.length) * 100;
+            
+            document.getElementById(`progress${activityNumber}`).style.width = progress + '%';
+        }
+
+        // Track focused textarea for word insertion
+        document.addEventListener('DOMContentLoaded', function() {
+            const textareas = document.querySelectorAll('textarea');
+            textareas.forEach(textarea => {
+                textarea.addEventListener('focus', function() {
+                    currentFocusedTextarea = this;
+                });
+            });
+        });
+
+        // Initialize word counters
+        document.addEventListener('DOMContentLoaded', function() {
+            const textareas = document.querySelectorAll('textarea[oninput*="updateWordCount"]');
+            textareas.forEach(textarea => {
+                textarea.dispatchEvent(new Event('input'));
+            });
+        });
+    </script>
+</body>
+</html>
